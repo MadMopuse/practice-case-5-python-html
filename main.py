@@ -96,15 +96,9 @@ for (const button of buttons) {{
         sys.stdout.buffer.write(page.encode("utf-8"))
         return
     try:
-        from tempfile import NamedTemporaryFile
-        with NamedTemporaryFile(dir=output.parent, delete=False) as tmp:
-            tmp.write(page.encode("utf-8"))
-        Path(tmp.name).replace(output)
-    except OSError:
-        # Если запись в папку проекта недоступна, сохраняем отдельную копию.
-        from tempfile import mkdtemp
-        output = Path(mkdtemp(prefix="synergy-")) / "index.html"
         output.write_text(page, encoding="utf-8")
+    except OSError as error:
+        sys.exit(f"Не удалось сохранить {output}: {error}")
     print("Страница создана:", output)
 
 
